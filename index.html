@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>رقيب الانضباط: سجل متابعة الغياب</title>
+<meta name="claude:search" content="سجل مدرسي لمتابعة غياب الطلاب بالعربية. يسجّل الحضور والغياب يومياً، ويستورد الغياب من ملف Excel، ويحسب الغياب المتصل والمنفصل ويقترح الإجراء المطلوب وفق لائحة الانضباط. يعمل على الهاتف والكمبيوتر بتصميم أخضر مائل للأزرق.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fff;--card:#fff;--ink:#14201f;--mut:#5b6d6a;--line:#d5dce3;--pri:#2563eb;--on:#fff;--gr:#16a34a;--ab:#b42318;--abb:#fde7e4;--ex:#7a5200;--exb:#fff0c2;--ok:#dcfce7;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1716;--card:#18221f;--ink:#e8f0ee;--mut:#9db2ae;--line:#2b3b37;--pri:#2fb5a8;--on:#06201d;--ab:#ff8f84;--abb:#3a1d1a;--ex:#f1c453;--exb:#3a2f10;--ok:#173530}}
+:root[data-theme="dark"]{--bg:#0f1716;--card:#18221f;--ink:#e8f0ee;--mut:#9db2ae;--line:#2b3b37;--pri:#2fb5a8;--on:#06201d;--ab:#ff8f84;--abb:#3a1d1a;--ex:#f1c453;--exb:#3a2f10;--ok:#173530}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--pri:#6ea0ff;--on:#06142e;--gr:#4ade80;--ok:#14352a}}
+:root[data-theme="dark"]{--pri:#6ea0ff;--on:#06142e;--gr:#4ade80;--ok:#14352a}
+.grid>.k:nth-child(1){border-top:4px solid #3b6fd8}.grid>.k:nth-child(2){border-top:4px solid #2f9e6c}.grid>.k:nth-child(3){border-top:4px solid #dc2626}.grid>.k:nth-child(4){border-top:4px solid #d9921f}
+.lv.l1{background:color-mix(in srgb,#ca8a04 18%,var(--card));color:color-mix(in srgb,#ca8a04 55%,var(--ink))}.lv.l2{background:color-mix(in srgb,#ea580c 16%,var(--card));color:color-mix(in srgb,#ea580c 60%,var(--ink))}.lv.l3{background:color-mix(in srgb,#dc2626 16%,var(--card));color:color-mix(in srgb,#dc2626 65%,var(--ink))}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Cairo,Tahoma,"Segoe UI",sans-serif;font-size:15px;line-height:1.6}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:6;background:var(--card);color:var(--ink);border-bottom:4px solid #3b6fd8;padding:14px 16px 12px}
+header b{display:block;font-size:19px}
+#hp{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}#hp:empty{display:none}
+.pl{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:99px;padding:6px 16px;font:inherit;font-size:13px;min-height:38px}.pl.on{color:#fff;font-weight:700}
+select[onchange="cls=this.value;render()"],select[onchange="rp.c=this.value;render()"]{display:none}
+header small{display:block;font-weight:400;color:var(--mut);font-size:12px}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--card)}
+main{max-width:860px;margin:0 auto;padding:8px 12px 90px}
+nav{position:fixed;bottom:0;left:0;right:0;display:flex;background:var(--card);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom,0px);z-index:5}
+nav button{flex:1;border:0;background:none;color:#8a94a3;font:inherit;font-size:12px;padding:6px 2px;min-height:54px}
+nav button.on{color:color-mix(in srgb,var(--tc) 70%,var(--ink));font-weight:700}
+.ic{display:flex;width:46px;height:28px;border-radius:14px;align-items:center;justify-content:center;margin:0 auto 2px}
+nav button.on .ic{background:color-mix(in srgb,var(--tc) 16%,var(--card))}
+nav svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+nav button[data-t=dash]{--tc:#3b6fd8}nav button[data-t=reg]{--tc:#2f9e6c}nav button[data-t=act]{--tc:#d9792f}nav button[data-t=rep]{--tc:#7b5fd0}nav button[data-t=set]{--tc:#64748b}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:0 1px 4px rgba(0,0,0,.07);padding:12px;margin:10px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}
+.k{background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:0 1px 4px rgba(0,0,0,.07);padding:10px;display:flex;flex-direction:column-reverse;text-align:center}
+.k b{display:block;font-size:24px;line-height:1.2}.k span{font-size:12px;color:var(--mut)}
+button,select,input,textarea{font:inherit;color:var(--ink)}
+select,input,textarea{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:8px;min-height:44px;max-width:100%}
+textarea{width:100%;min-height:90px}
+.b{background:var(--pri);color:var(--on);border:0;border-radius:8px;padding:8px 14px;min-height:44px;font-weight:600}
+.b2{background:none;border:1px solid var(--line);border-radius:8px;padding:8px 12px;min-height:44px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.st{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;padding:10px 0;border-top:1px solid var(--line)}
+.st:first-of-type{border-top:0}
+.nm{flex:1 1 200px;font-weight:600}.sub{font-size:12px;color:var(--mut)}
+.t{display:flex;gap:6px}.t button{min-width:48px;min-height:44px;border:1px solid var(--line);background:var(--card);border-radius:8px;font-weight:700}
+.t .h.on{background:var(--gr);border-color:var(--gr);color:var(--on)}
+.t .g.on{background:var(--ab);border-color:var(--ab);color:var(--on)}
+.t .x.on{background:var(--ex);border-color:var(--ex);color:var(--on)}
+.st{padding-inline:6px;border-radius:8px}.st.ra{background:var(--abb)}.st.rx{background:var(--exb)}
+.t .d{opacity:.6;border-style:dashed}
+.gt{border-collapse:separate;border-spacing:0;font-size:13px;min-width:100%}
+.gt th,.gt td{border-bottom:1px solid var(--line);padding:2px;text-align:center;min-width:42px}
+.gt .sn{position:sticky;inset-inline-start:0;background:var(--card);text-align:start;min-width:150px;max-width:150px;font-weight:600;padding:4px 6px;z-index:1}
+.gt .tt{font-weight:700;min-width:54px}
+.gc{width:40px;height:44px;border:1px solid var(--line);background:var(--card);border-radius:6px;font-weight:700}
+.gc.g{background:var(--abb);border-color:var(--ab);color:var(--ab)}.gc.x{background:var(--exb);border-color:var(--ex);color:var(--ex)}.gc.d{border-style:dashed;opacity:.6}
+.rep .rh{text-align:center}.rep h2{text-align:center;font-size:17px}.rep h3{font-size:15px;margin:12px 0 4px}.rt{width:100%;border-collapse:collapse;margin:8px 0;font-size:13px}.rt th,.rt td{border:1px solid var(--line);padding:4px 6px;text-align:center}.rt th{background:var(--ok)}.sg{display:flex;justify-content:space-around;margin-top:40px}.sg div{border-top:1px solid var(--ink);padding-top:4px;min-width:120px;text-align:center;font-size:13px}
+@media print{header,nav,.noprint,#toast,body::before{display:none!important}body{background:#fff;color:#000}.card{border:0}main{padding:0}}
+.lv{display:inline-block;padding:1px 9px;border-radius:99px;font-size:12px;font-weight:700;background:var(--abb);color:var(--ab)}
+.bar{height:10px;border-radius:5px;background:var(--line);overflow:hidden;display:flex}
+.bar i{display:block;height:100%}
+#toast{position:fixed;bottom:70px;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:8px 14px;border-radius:8px;font-size:13px;display:none;z-index:9}
+h3{margin:4px 0 8px;font-size:16px}
+label{font-size:13px;color:var(--mut)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header><b id="pt"></b><small id="hd"></small><div id="hp"></div></header>
+<main id="v"></main>
+<nav>
+<button data-t="dash" onclick="tb('dash')"><span class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></span>اللوحة</button>
+<button data-t="reg" onclick="tb('reg')"><span class="ic"><svg viewBox="0 0 24 24"><path d="M4 6l2 2 3-3M4 14l2 2 3-3M13 7h7M13 15h7"/></svg></span>تسجيل الغياب</button>
+<button data-t="act" onclick="tb('act')"><span class="ic"><svg viewBox="0 0 24 24"><path d="M12 4l9 16H3z"/><path d="M12 10v4M12 17.5v.01"/></svg></span>الإجراءات</button>
+<button data-t="rep" onclick="tb('rep')"><span class="ic"><svg viewBox="0 0 24 24"><path d="M5 20V10M12 20V4M19 20v-7"/></svg></span>التقارير</button>
+<button data-t="set" onclick="tb('set')"><span class="ic"><svg viewBox="0 0 24 24"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg></span>الإعدادات</button>
+</nav>
+<div id="toast"></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+<script>
+const $=s=>document.querySelector(s),P=n=>String(n).padStart(2,'0');
+const F=d=>d.getFullYear()+'-'+P(d.getMonth()+1)+'-'+P(d.getDate());
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const norm=s=>String(s).replace(/[\u064B-\u0652]/g,'').replace(/[أإآ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي').replace(/\s+/g,' ').trim();
+const DEF={classes:[],students:[],rec:{},ok:{},acts:[],log:[],set:{t0:'2026-09-13',t1:'2026-12-03',days:[0,1,2,3,4],hol:'',T:[5,7,10,14,12,21],brk:true}};
+const copy=o=>JSON.parse(JSON.stringify(o));
+let S=load(),tab='dash',cls='',day=F(new Date()),flt='term',af='need',pend='',view='';
+function load(){try{const r=localStorage.getItem('rq1');if(r)return Object.assign(copy(DEF),JSON.parse(r))}catch(e){}return copy(DEF)}
+function save(){try{localStorage.setItem('rq1',JSON.stringify(S))}catch(e){toast('تعذّر الحفظ في هذا المتصفح. انسخ نسخة احتياطية من الإعدادات.')}}
+function toast(m){const t=$('#toast');t.textContent=m;t.style.display='block';clearTimeout(t.h);t.h=setTimeout(()=>t.style.display='none',3200)}
+function sdays(a,b){const o=[],h=S.set.hol.split(/[\s,،]+/).filter(Boolean);let d=new Date(a+'T12:00:00');const e=new Date(b+'T12:00:00');for(;d<=e;d.setDate(d.getDate()+1))if(S.set.days.includes(d.getDay())&&!h.includes(F(d)))o.push(F(d));return o}
+function calc(s){const T=S.set.T,r=S.rec[s.id]||{},t=F(new Date()),end=S.set.t1<t?S.set.t1:t;let c=0,b=0,n=0,x=0,u=0;
+for(const d of sdays(S.set.t0,end)){const v=r[d];if(v===undefined&&!(AP[s.c]&&AP[s.c][d])){u++;continue}if(v==='غ'){c++;n++;if(c>b)b=c}else{if(v==='غ م')x++;if(!(v==='غ م'&&!S.set.brk))c=0}}
+const l=(b>=T[4]||n>=T[5])?3:(b>=T[2]||n>=T[3])?2:(b>=T[0]||n>=T[1])?1:0;
+const why=l?(b>=T[[0,2,4][l-1]]?'متصل '+dy(b):'إجمالي '+dy(n)):'';
+return{b,n,x,u,l,why,sep:n-b}}
+const LV=['','إنذار أول','إنذار ثانٍ','إنذار ثالث'];
+const AC=['','إخطار ولي الأمر وتحويل الطالب للأخصائي الاجتماعي','استدعاء ولي الأمر وأخذ تعهد ودراسة الحالة','عرض الحالة على لجنة الحماية المدرسية مع مهلة لتقديم العذر'];
+const AT=['تنبيه شفوي','تنبيه كتابي','إخطار ولي الأمر','تحويل للأخصائي','استدعاء ولي الأمر','أخذ تعهد','عرض على اللجنة','قدّم ولي الأمر عذراً'];
+function rng(){const t=new Date(),T=F(t),a=new Date(t),cap=T<S.set.t1?T:S.set.t1;let s,e=T;if(/^m\d{4}-\d{2}$/.test(flt)){s=flt.slice(1)+'-01';const L=F(new Date(+flt.slice(1,5),+flt.slice(6,8),0));e=L<cap?L:cap;return[s,e]}if(flt==='pw'){a.setDate(t.getDate()-t.getDay()-7);const z=new Date(a);z.setDate(a.getDate()+6);return[F(a),F(z)]}if(flt==='day')s=T;else if(flt==='week'){a.setDate(t.getDate()-t.getDay());s=F(a)}else if(flt==='month')s=F(new Date(t.getFullYear(),t.getMonth(),1));else{s=S.set.t0;e=cap}return[s,e]}
+function tb(t){tab=t;pend='';render()}
+function render(){bAP();$('#hd').textContent=[S.set.school,S.set.admin].filter(Boolean).map(x=>x.replace(/^(مدرسة)\s+د\.?\s*/,'$1 ')).join('، ')||'سجل متابعة الغياب وفق لائحة الانضباط المدرسي';$('#pt').textContent=({dash:'اللوحة الرئيسية',reg:'رصد الحضور',act:'الإجراءات',rep:'التقارير',set:'الإعدادات'})[tab];document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.t===tab));$('#v').innerHTML={dash:vDash,reg:vReg,act:vAct,rep:vRep,set:vSet}[tab]();$('#hp').innerHTML=HP();hc()}
+let AP={};
+const CC=['#0d9488','#8b5cf6','#d97706','#2563eb','#db2777','#65a30d'];
+function cc(id){const c=S.classes.find(x=>x.id===id);if(!c)return CC[0];if(c.k===undefined){const u=S.classes.map(x=>x.k).filter(v=>v!==undefined);let i=0;while(u.includes(i))i++;c.k=i}return CC[c.k%CC.length]}
+function bAP(){AP={};S.classes.forEach(c=>AP[c.id]=Object.assign({},S.ok[c.id]||{}));S.students.forEach(s=>{const r=S.rec[s.id];if(r&&AP[s.c])for(const d in r)AP[s.c][d]=true})}
+function stats(list,dd){let h=0,g=0,x=0;list.forEach(s=>{const r=S.rec[s.id]||{};dd.forEach(d=>{const v=r[d];if(v==='ح')h++;else if(v==='غ')g++;else if(v==='غ م')x++;else if(v===undefined&&AP[s.c]&&AP[s.c][d])h++})});return{h,g,x,r:h+g+x?(h/(h+g+x)*100).toFixed(1):'0'}}
+function pie(C,k){const t=C.h+C.g+C.x;if(!t)return'<div style="width:84px;height:84px;border-radius:50%;background:var(--line)"></div>';const a=C.h/t*100,b=a+C.g/t*100;return`<div style="width:84px;height:84px;border-radius:50%;background:conic-gradient(var(--gr) 0 ${a}%,var(--ab) ${a}% ${b}%,var(--ex) ${b}% 100%);display:grid;place-items:center;box-shadow:0 0 0 3px ${k}"><div style="width:52px;height:52px;border-radius:50%;background:var(--card);display:grid;place-items:center;font-size:12px;font-weight:700">${C.r}%</div></div>`}
+function MO(){const o=['day:اليوم','week:الأسبوع الحالي','pw:الأسبوع السابق','month:الشهر الحالي','term:الترم الكامل'],M=['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];let y=+S.set.t0.slice(0,4),m=+S.set.t0.slice(5,7)-1;const y1=+S.set.t1.slice(0,4),m1=+S.set.t1.slice(5,7)-1;while(y<y1||y===y1&&m<=m1){o.push('m'+y+'-'+P(m+1)+':'+M[m]+' '+y);if(++m>11){m=0;y++}}return o}
+function vDash(){
+if(!S.students.length)return'<div class="card"><h3>لا توجد بيانات بعد</h3><p>أضف فصلاً وطلاباً، أو استورد سجل الغياب من ملف Excel.</p><button class="b" onclick="tb(\'set\')">فتح الإعدادات</button></div>';
+const[a,b]=rng(),dd=sdays(a,b),A=stats(S.students,dd),need=S.students.filter(s=>calc(s).l>0).length,tot=A.h+A.g+A.x||1;
+const op=MO().map(o=>{const[k,v]=o.split(':');return`<option value="${k}"${k===flt?' selected':''}>${v}</option>`}).join('');
+let h=NB()+`<div class="row"><label>النطاق</label><select onchange="flt=this.value;render()">${op}</select></div>
+<div class="grid" style="margin-top:8px"><div class="k"><b>${S.students.length}</b><span>طالباً في ${S.classes.length} فصول</span></div>
+<div class="k"><b>${A.r}%</b><span>نسبة الحضور (${A.h} سجل حضور)</span></div>
+<div class="k"><b style="color:var(--ab)">${A.g}</b><span>غياب بدون عذر، ${need} طالباً يحتاجون إجراءً</span></div>
+<div class="k"><b style="color:var(--ex)">${A.x}</b><span>غياب بعذر مقبول</span></div></div>
+`;
+S.classes.forEach(c=>{const L=S.students.filter(s=>s.c===c.id),C=stats(L,dd),n=L.filter(s=>calc(s).l>0).length;
+const T0=F(new Date()),up=sdays(S.set.t0,S.set.t1<T0?S.set.t1:T0).filter(d=>!(AP[c.id]&&AP[c.id][d])),la=Object.keys(AP[c.id]||{}).sort().pop();
+h+=`<div class="card" style="border-inline-start:6px solid ${cc(c.id)}"><div class="row" style="justify-content:space-between"><b style="color:${cc(c.id)}">${esc(c.name)}</b><button class="b2" onclick="go('${c.id}')">تسجيل الغياب</button></div><div class="row" style="margin-top:6px">${pie(C,cc(c.id))}<div class="sub" style="flex:1"><div><span style="color:var(--gr)">●</span> حضور ${C.h}</div><div><span style="color:var(--ab)">●</span> غياب ${C.g}</div><div><span style="color:var(--ex)">●</span> بعذر ${C.x}</div><div>${L.length} طالباً، ${n} يحتاجون إجراءً</div><div>آخر رصد معتمد: ${la||'لا يوجد'}</div></div></div>${up.length?`<div class="row" style="margin-top:6px"><span class="sub" style="color:var(--ab)">لم يُعتمد رصد ${up.length} يوماً دراسياً</span><button class="b2" onclick="goD('${c.id}','${up[0]}')">افتح أقدم يوم</button></div>`:''}</div>`});
+return h}
+function go(id){cls=id;tab='reg';render()}
+function vReg(){
+if(!S.classes.length)return'<div class="card">أضف فصلاً أولاً من الإعدادات.</div>';
+if(!S.classes.find(c=>c.id===cls))cls=S.classes[0].id;if(mv==='grid')return vGrid();
+const L=S.students.filter(s=>s.c===cls),cnt={ح:0,غ:0,'غ م':0};L.forEach(s=>{const v=(S.rec[s.id]||{})[day]||'ح';cnt[v]++});const ap=AP[cls]&&AP[cls][day];
+let h=TG()+`<div class="row"><select style="border:2px solid ${cc(cls)};font-weight:700" onchange="cls=this.value;render()">${S.classes.map(c=>`<option value="${c.id}"${c.id===cls?' selected':''}>${esc(c.name)}</option>`).join('')}</select>
+<input type="date" value="${day}" onchange="day=this.value||day;render()"><button class="b2" onclick="day=F(new Date());render()">اليوم</button></div>
+<div class="grid" style="margin-top:8px"><div class="k"><b>${L.length}</b><span>الإجمالي</span></div><div class="k"><b style="color:var(--gr)">${cnt['ح']}</b><span>حضور</span></div><div class="k"><b style="color:var(--ab)">${cnt['غ']}</b><span>غياب</span></div><div class="k"><b style="color:var(--ex)">${cnt['غ م']}</b><span>بعذر</span></div></div>
+${DQ()}<div class="row" style="margin:8px 0"><button class="b2" onclick="bulk('ح')">الكل حضور</button><button class="b2" onclick="bulk('غ')">الكل غياب</button><button class="b2" onclick="bulk('غ م')">الكل بعذر</button><button class="b2" onclick="bulk('')">مسح اليوم</button>${ap?'':'<button class="b" onclick="apv()">اعتماد رصد اليوم</button>'}<span class="sub">${ap?'رصد هذا اليوم معتمد':'لم يُعتمد رصد اليوم، والجميع حاضر افتراضياً'}</span></div>
+<div class="card" style="border-top:4px solid ${cc(cls)}">`;
+if(!L.length)h+='لا يوجد طلاب في هذا الفصل.';
+L.forEach((s,i)=>{const c=calc(s),v=(S.rec[s.id]||{})[day]||'ح';
+h+=`<div class="st${v==='غ'?' ra':v==='غ م'?' rx':''}"><div class="nm"><span class="sub">${i+1}</span> ${esc(s.n)}<div class="sub">متصل ${c.b}، منفصل ${c.sep}، إجمالي ${c.n} ${c.l?`<span class="lv l${c.l}">${LV[c.l]}</span>`:''}</div></div>
+<div class="t"><button class="h${v==='ح'?(ap?' on':' on d'):''}" onclick="st('${s.id}','ح')">حاضر</button><button class="g${v==='غ'?' on':''}" onclick="st('${s.id}','غ')">غ</button><button class="x${v==='غ م'?' on':''}" onclick="st('${s.id}','غ م')">غ م</button></div></div>`});
+return h+'</div>'}
+let mv='list',gp='week',ga=F(new Date());
+function TG(){return`<div class="row" style="margin-bottom:8px"><button class="${mv==='list'?'b':'b2'}" onclick="mv='list';render()">قائمة اليوم</button><button class="${mv==='grid'?'b':'b2'}" onclick="mv='grid';render()">مصفوفة الأيام</button>${UB()}</div>`}
+function gr(){const d=new Date(ga+'T12:00:00');if(gp==='month')return[F(new Date(d.getFullYear(),d.getMonth(),1)),F(new Date(d.getFullYear(),d.getMonth()+1,0))];const a=new Date(d);a.setDate(d.getDate()-d.getDay());const b=new Date(a);b.setDate(a.getDate()+6);return[F(a),F(b)]}
+function gn(k){const d=new Date(ga+'T12:00:00');if(gp==='month')d.setMonth(d.getMonth()+k);else d.setDate(d.getDate()+7*k);ga=F(d);render()}
+function gc(id,d){const r=S.rec[id]=S.rec[id]||{},v=r[d],k=!!(AP[cls]&&AP[cls][d]);if(v==='غ')r[d]='غ م';else if(v==='غ م')delete r[d];else r[d]='غ';(S.ok[cls]=S.ok[cls]||{})[d]=true;LG('تعديل خانة',nm(id)+' '+d+': '+(v||'حاضر')+' ← '+(r[d]||'حاضر'),[[id,d,v,r[d]]],[cls,d,k]);save();render()}
+function vGrid(){const[a,b]=gr(),ds=sdays(a,b),L=S.students.filter(s=>s.c===cls),DN=['أحد','اثنين','ثلاثاء','أربعاء','خميس','جمعة','سبت'],dc={};ds.forEach(d=>dc[d]=0);let tg=0;
+const rows=L.map(s=>{const r=S.rec[s.id]||{};let g=0,x=0;const cells=ds.map(d=>{const v=r[d];if(v==='غ'){g++;dc[d]++}if(v==='غ م')x++;const ap=AP[cls]&&AP[cls][d];return`<td><button class="gc${v==='غ'?' g':v==='غ م'?' x':ap?'':' d'}" onclick="gc('${s.id}','${d}')">${v==='غ'?'غ':v==='غ م'?'م':''}</button></td>`}).join('');tg+=g;return`<tr><th class="sn">${esc(s.n)}</th>${cells}<td class="tt">${g}${x?' / '+x:''}</td></tr>`}).join('');
+return TG()+`<div class="row"><select style="border:2px solid ${cc(cls)};font-weight:700" onchange="cls=this.value;render()">${S.classes.map(c=>`<option value="${c.id}"${c.id===cls?' selected':''}>${esc(c.name)}</option>`).join('')}</select><select onchange="gp=this.value;render()"><option value="week"${gp==='week'?' selected':''}>أسبوع</option><option value="month"${gp==='month'?' selected':''}>شهر</option></select><button class="b2" onclick="gn(-1)">السابق</button><span class="sub">${a} إلى ${b}</span><button class="b2" onclick="gn(1)">التالي</button><button class="b2" onclick="ga=F(new Date());render()">الان</button></div>
+<div class="sub" style="margin:6px 0">اضغط الخانة للتبديل: حاضر ← غ (غياب) ← م (بعذر) ← حاضر. الخانة المتقطعة يوم لم يُعتمد رصده.</div>
+${ds.length?`<div class="card" style="padding:6px;border-top:4px solid ${cc(cls)};overflow-x:auto"><table class="gt"><tr><th class="sn">الطالب</th>${ds.map(d=>`<th>${+d.slice(8)}/${+d.slice(5,7)}<div class="sub">${DN[new Date(d+'T12:00:00').getDay()]}</div></th>`).join('')}<th>غ / م</th></tr>${rows}<tr><th class="sn">مجموع الغياب</th>${ds.map(d=>`<td class="tt">${dc[d]}</td>`).join('')}<td class="tt">${tg}</td></tr></table></div>`:'<div class="card">لا توجد أيام دراسية في هذا النطاق.</div>'}`}
+function mk(){(S.ok[cls]=S.ok[cls]||{})[day]=true}
+function st(id,v){const r=S.rec[id]=S.rec[id]||{},o=r[day],k=!!(AP[cls]&&AP[cls][day]);if(r[day]===v)delete r[day];else r[day]=v;mk();LG('تعديل خانة',nm(id)+' '+day+': '+(o||'حاضر')+' ← '+(r[day]||'حاضر'),[[id,day,o,r[day]]],[cls,day,k]);save();render()}
+function bulk(v){const L=S.students.filter(s=>s.c===cls);const ch=[],k=!!(AP[cls]&&AP[cls][day]);L.forEach(s=>{const r=S.rec[s.id]=S.rec[s.id]||{},o=r[day];if(v)r[day]=v;else delete r[day];if(o!==r[day])ch.push([s.id,day,o,r[day]])});if(v)mk();else if(S.ok[cls])delete S.ok[cls][day];LG('إجراء جماعي «'+(v||'مسح')+'»',L.length+' طالباً، '+day,ch,[cls,day,k]);save();toast(v?'سُجّل «'+v+'» لـ '+L.length+' طالباً':'مُسح رصد اليوم');render()}
+function apv(){const k=!!(AP[cls]&&AP[cls][day]);mk();LG('اعتماد رصد اليوم',day,[],[cls,day,k]);save();toast('اعتُمد رصد اليوم');render()}
+function goD(id,d){cls=id;day=d;tab='reg';render()}
+function vAct(){
+let L=S.students.map(s=>({s,c:calc(s)}));if(af==='need')L=L.filter(o=>o.c.l>0||o.c.n>0&&false);
+L.sort((a,b)=>b.c.l-a.c.l||b.c.n-a.c.n);
+let h=`<div class="card" style="font-size:13px">الإجراءات المقترحة مستمدة من مواد القرار الوزاري 150 لسنة 2024، والقرار فيها لمدير المدرسة أو لجنة الحماية. أرقام الإنذارات (5/7، 10/14، 12/21) من إعلان الوزارة وليست في نص القرار، ويمكن تعديلها من الإعدادات.</div>
+<div class="row"><button class="${af==='need'?'b':'b2'}" onclick="af='need';render()">المستحقون للإنذار</button><button class="${af==='all'?'b':'b2'}" onclick="af='all';render()">جميع الطلاب</button></div>`;
+if(!L.length)h+='<div class="card">لا يوجد طلاب مستحقون لإنذار الآن.</div>';
+L.slice(0,80).forEach(({s,c})=>{const k=S.classes.find(x=>x.id===s.c),la=S.acts.filter(a=>a.s===s.id).slice(-2).reverse();
+h+=`<div class="card"><div class="row" style="justify-content:space-between"><b>${esc(s.n)}</b>${c.l?`<span class="lv l${c.l}">${LV[c.l]}</span>`:''}</div>
+<div class="sub"><b style="color:${cc(s.c)}">${esc(k?k.name:'')}</b>، متصل ${c.b}، منفصل ${c.sep}، إجمالي ${c.n}، بعذر ${c.x}${c.why?'، السبب: '+c.why:''}${c.u&&c.n?'، تتخطى الحسبة '+c.u+' يوماً غير معتمد':''}</div>
+<div style="margin:6px 0">${c.l?AC[c.l]:(c.n?AC[0]||'تنبيه شفوي ثم كتابي عند التكرار':'لا إجراء مطلوب')}</div>
+<div class="row"><select id="a_${s.id}">${AT.map(t=>`<option>${t}</option>`).join('')}</select><button class="b" onclick="lg('${s.id}')">سجّل الإجراء</button></div>
+${la.map(a=>`<div class="sub">${a.d}: ${esc(a.t)}</div>`).join('')}</div>`});
+return h}
+function lg(id){S.acts.push({s:id,d:F(new Date()),t:$('#a_'+id).value});save();toast('سُجّل الإجراء');render()}
+function vSet(){const T=S.set.T,dn=['الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'];
+return`${prev()}${bprev()}<div class="card"><h3>إضافة فصل</h3><div class="row"><input id="cn" placeholder="اسم الفصل"><button class="b" onclick="addC()">إضافة فصل</button></div></div>
+${cl()}<div class="card"><h3>إضافة طلاب</h3><div class="row"><select id="pc">${S.classes.map(c=>`<option value="${c.id}">${esc(c.name)}</option>`).join('')}</select></div>
+<textarea id="pl" placeholder="اسم طالب في كل سطر"></textarea><button class="b" onclick="addS()">إضافة الأسماء</button></div>
+<div class="card"><h3>استيراد الغياب من Excel</h3><div class="sub">يقرأ الأوراق التي يبدأ اسمها بكلمة «سجل». التواريخ في الصف 5 والطلاب من الصف 6، والعلامة «غ». الفراغ يُعدّ حضوراً، ولا يستبدل الاستيراد سجلاً موجوداً. تظهر معاينة قبل الحفظ.</div><input type="file" accept=".xlsx,.xls,.csv" onchange="imp(event)"></div>
+<div class="card"><h3>قواعد الترم</h3><div class="row"><label>من</label><input type="date" id="t0" value="${S.set.t0}" onchange="cf()"><label>إلى</label><input type="date" id="t1" value="${S.set.t1}" onchange="cf()"></div>
+<div class="row" style="margin-top:6px">${dn.map((n,i)=>`<label><input type="checkbox" class="wd" value="${i}"${S.set.days.includes(i)?' checked':''} onchange="cf()"> ${n}</label>`).join('')}</div>
+<label>إجازات رسمية (تواريخ بصيغة 2026-10-06 مفصولة بمسافة)</label><textarea id="hol" onchange="cf()" style="min-height:50px">${esc(S.set.hol)}</textarea>
+<label>عتبات الإنذار: أول (متصل، إجمالي)، ثانٍ، ثالث</label><div class="row">${[0,1,2,3,4,5].map(i=>`<input type="number" class="th" style="width:70px" value="${T[i]}" onchange="cf()">`).join('')}</div>
+<label><input type="checkbox" id="brk"${S.set.brk?' checked':''} onchange="cf()"> الغياب بعذر مقبول يكسر السلسلة المتصلة</label></div>
+${vLog()}<div class="card"><h3>تصدير Excel</h3><div class="sub">يُنشئ ملفاً بنفس هيكل ملفك (ورقة «سجل» لكل فصل)، ويمكن إعادة استيراده. الخانة الفارغة حضور، والشرطة يوم لم يُرصد.</div><div class="row" style="margin-top:8px"><button class="b" onclick="xex()">تصدير سجل الغياب (Excel)</button></div></div>
+<div class="card"><h3>نسخة احتياطية</h3><div class="sub">آخر نسخة: ${S.lastBk||'لا توجد'}</div><div class="row" style="margin:8px 0"><button class="b" onclick="dl()">تنزيل نسخة احتياطية</button><label class="b2" style="display:inline-flex;align-items:center;cursor:pointer">استرداد نسخة ودمجها<input type="file" accept=".json,application/json" style="display:none" onchange="rst(event)"></label><label class="b2" style="display:inline-flex;align-items:center;cursor:pointer;color:var(--ab)">استرداد كامل<input type="file" accept=".json,application/json" style="display:none" onchange="rst(event,1)"></label></div>
+<div class="row"><button class="b2" onclick="rz()">${pend==='z'?'اضغط مرة أخرى لمسح كل البيانات':'مسح كل البيانات'}</button></div></div>`}
+function cf(){S.set.t0=$('#t0').value||S.set.t0;S.set.t1=$('#t1').value||S.set.t1;S.set.days=[...document.querySelectorAll('.wd:checked')].map(e=>+e.value);S.set.hol=$('#hol').value;const t=[...document.querySelectorAll('.th')].map(e=>+e.value||0);if(t.length===6)S.set.T=t;S.set.brk=$('#brk').checked;save();toast('حُفظت القواعد')}
+function addC(){const n=$('#cn').value.trim();if(!n)return toast('اكتب اسم الفصل');if(S.classes.some(c=>c.name===n))return toast('الفصل موجود');S.classes.push({id:'c'+Date.now(),name:n});save();render()}
+function addS(){const c=$('#pc').value;if(!c)return toast('أضف فصلاً أولاً');let k=0;$('#pl').value.split('\n').map(s=>s.trim()).filter(Boolean).forEach(n=>{if(!S.students.some(s=>s.c===c&&norm(s.n)===norm(n))){S.students.push({id:'s'+Date.now()+k++,c,n})}});save();toast('أُضيف '+k+' طالباً');render()}
+function imp(ev){const f=ev.target.files[0];if(!f)return;if(typeof XLSX==='undefined')return toast('تعذّر تحميل مكتبة Excel. تحقق من الاتصال');
+const r=new FileReader();r.onerror=()=>toast('تعذّرت قراءة الملف');r.onload=()=>{try{
+const wb=XLSX.read(r.result,{type:'array',cellDates:true});let ns=0,nr=0,sh=0,mn='',mx='';
+wb.SheetNames.filter(n=>/^سجل/.test(n)).forEach(n=>{sh++;const nm=n.replace(/^سجل\s*/,'').trim()||n;let c=S.classes.find(x=>x.name===nm);if(!c){c={id:'c'+Date.now()+sh,name:nm};S.classes.push(c)}
+const rows=XLSX.utils.sheet_to_json(wb.Sheets[n],{header:1,raw:true,defval:null}),ds=[];
+(rows[4]||[]).forEach((v,i)=>{if(i>1&&v instanceof Date){const d=new Date(v.getTime()+432e5),k=d.getUTCFullYear()+'-'+P(d.getUTCMonth()+1)+'-'+P(d.getUTCDate());ds[i]=k;if(!mn||k<mn)mn=k;if(k>mx)mx=k}});
+for(let i=5;i<rows.length;i++){const w=rows[i],a=w[0],nme=w[1];if(typeof a!=='number'||typeof nme!=='string'||!nme.trim()||nme.trim()[0]==='=')continue;
+let s=S.students.find(x=>x.c===c.id&&norm(x.n)===norm(nme));if(!s){s={id:'s'+Date.now()+'_'+sh+'_'+i,c:c.id,n:nme.trim()};S.students.push(s);ns++}
+const rec=S.rec[s.id]=S.rec[s.id]||{};
+ds.forEach((d,j)=>{if(!d||rec[d])return;const v=w[j],t=v==null?'':String(v).trim();let z;
+if(t===''||t==='ح')z='ح';else if(t==='غ'||t==='٦'||t==='6')z='غ';else if(/^غ\s*\.?\s*م$|عذر/.test(t))z='غ م';else return;rec[d]=z;nr++})}});
+if(!sh)return toast('لا توجد أوراق تبدأ بكلمة «سجل» في الملف');
+if(mn){S.set.t0=mn;S.set.t1=mx}save();toast('استُوردت '+sh+' ورقة و'+ns+' طالباً جديداً و'+nr+' سجلاً');render()}catch(e){toast('الملف غير مدعوم أو تالف')}};r.readAsArrayBuffer(f)}
+let plan=null,trash=null;
+const zz=v=>{const t=v==null?'':String(v).trim();if(t===''||t==='ح')return'ح';if(t==='غ'||t==='٦'||t==='6')return'غ';if(/^غ\s*\.?\s*م$|عذر/.test(t))return'غ م'};
+function imp(ev){const f=ev.target.files[0];ev.target.value='';if(!f)return;if(typeof XLSX==='undefined')return toast('تعذّر تحميل مكتبة Excel. تحقق من الاتصال');
+const r=new FileReader();r.onerror=()=>toast('تعذّرت قراءة الملف');r.onload=()=>{try{
+const wb=XLSX.read(r.result,{type:'array',cellDates:true}),sheets=[];let mn='',mx='',sc='',ad='';
+wb.SheetNames.filter(n=>/^سجل/.test(n)).forEach(n=>{const nm=n.replace(/^سجل\s*/,'').trim()||n,rows=XLSX.utils.sheet_to_json(wb.Sheets[n],{header:1,raw:true,defval:null}),ds=[];
+String((rows[0]||[]).find(v=>typeof v==='string')||'').split('—').forEach(p=>{p=p.trim();if(/^مدرسة/.test(p))sc=p.replace(/^(مدرسة)\s+د\.?\s*/,'$1 ');if(/^إدارة/.test(p))ad=p});
+(rows[4]||[]).forEach((v,i)=>{if(i>1&&v instanceof Date){const d=new Date(v.getTime()+432e5),k=d.getUTCFullYear()+'-'+P(d.getUTCMonth()+1)+'-'+P(d.getUTCDate());ds[i]=k;if(!mn||k<mn)mn=k;if(k>mx)mx=k}});
+const cx=S.classes.find(x=>x.name===nm),out=[];let ns=0,nr=0,sk=0;
+for(let i=5;i<rows.length;i++){const w=rows[i],a=w[0],nme=w[1];if(typeof a!=='number'||typeof nme!=='string'||!nme.trim()||nme.trim()[0]==='=')continue;
+const s=cx&&S.students.find(x=>x.c===cx.id&&norm(x.n)===norm(nme));if(!s)ns++;const rec=s?(S.rec[s.id]||{}):{},m={};
+ds.forEach((d,j)=>{const z=zz(w[j]);if(z===undefined)return;m[d]=z;if(rec[d])sk++;else nr++});out.push({n:nme.trim(),m})}
+let bad=null;const tv=wb.Sheets['تفريغ '+nm];if(tv){const tr=XLSX.utils.sheet_to_json(tv,{header:1,raw:true,defval:null});bad=[];let ck=0;tr.forEach(w=>{if(typeof w[0]==='number'&&typeof w[1]==='string'&&typeof w[2]==='number'){ck++;const o=out.find(q=>norm(q.n)===norm(w[1])),c=o?Object.values(o.m).filter(z=>z==='غ').length:-1;if(c!==w[2])bad.push(w[1].trim())}});if(!ck)bad=null}
+sheets.push({nm,out,ns,nr,sk,bad,cx:!!cx})});
+if(!sheets.length)return toast('لا توجد أوراق تبدأ بكلمة «سجل» في الملف');plan={sheets,mn,mx,sc,ad};render()}catch(e){toast('الملف غير مدعوم أو تالف')}};r.readAsArrayBuffer(f)}
+function prev(){if(!plan)return'';return`<div class="card" style="border-color:var(--pri)"><h3>معاينة الاستيراد</h3>${plan.sc?`<div class="sub">${esc(plan.sc)} ${esc(plan.ad)}</div>`:''}<div class="sub">من ${plan.mn} إلى ${plan.mx}</div>${plan.sheets.map(p=>`<div class="st"><div class="nm">${esc(p.nm)}${p.cx?'':' (فصل جديد)'}<div class="sub">${p.out.length} طالباً، منهم ${p.ns} جدد. ${p.nr} سجلاً جديداً، و${p.sk} سجلاً موجوداً سيبقى كما هو.</div><div class="sub">${p.bad===null?'لا توجد أرقام للتحقق في ورقة التفريغ':p.bad.length?'اختلاف في عدد الأيام عن ورقة التفريغ عند: '+esc(p.bad.slice(0,5).join('، ')):'تطابقت أعداد الأيام مع ورقة التفريغ'}</div></div></div>`).join('')}<div class="row" style="margin-top:8px"><button class="b" onclick="apl()">اعتماد الاستيراد</button><button class="b2" onclick="plan=null;render()">إلغاء</button></div></div>`}
+function apl(){plan.sheets.forEach((p,k)=>{let c=S.classes.find(x=>x.name===p.nm);if(!c){c={id:'c'+Date.now()+k,name:p.nm};S.classes.push(c)}p.out.forEach((o,i)=>{let s=S.students.find(x=>x.c===c.id&&norm(x.n)===norm(o.n));if(!s){s={id:'s'+Date.now()+'_'+k+'_'+i,c:c.id,n:o.n};S.students.push(s)}const rec=S.rec[s.id]=S.rec[s.id]||{};S.ok[c.id]=S.ok[c.id]||{};for(const d in o.m){S.ok[c.id][d]=true;if(!rec[d])rec[d]=o.m[d]}})});S.set.t0=plan.mn;S.set.t1=plan.mx;if(plan.sc)S.set.school=plan.sc;if(plan.ad)S.set.admin=plan.ad;LG('استيراد Excel',plan.sheets.map(p=>p.nm+' ('+p.nr+' سجلاً)').join('، '));plan=null;save();toast('تم الاستيراد');render()}
+function cl(){if(!S.classes.length)return'';return`<div class="card"><h3>الفصول</h3>${S.classes.map(c=>{const n=S.students.filter(s=>s.c===c.id).length;return`<div class="st"><div class="nm" style="color:${cc(c.id)}">${esc(c.name)}<div class="sub" style="color:var(--mut)">${n} طالباً</div></div><button class="b2" style="color:var(--ab)" onclick="delC('${c.id}')">${pend==='d'+c.id?'اضغط للتأكيد: حذف '+n+' طالباً وكل سجلاتهم':'حذف الفصل'}</button></div>`}).join('')}${trash?`<button class="b2" onclick="undo()">تراجع عن حذف «${esc(trash.c.name)}»</button>`:''}</div>`}
+function delC(id){if(pend!=='d'+id){pend='d'+id;render();return}const c=S.classes.find(x=>x.id===id),st=S.students.filter(s=>s.c===id),ids=st.map(s=>s.id),rec={};ids.forEach(i=>{rec[i]=S.rec[i];delete S.rec[i]});trash={c,st,rec,ac:S.acts.filter(a=>ids.includes(a.s))};S.classes=S.classes.filter(x=>x.id!==id);S.students=S.students.filter(s=>s.c!==id);S.acts=S.acts.filter(a=>!ids.includes(a.s));pend='';if(cls===id)cls='';LG('حذف فصل','«'+c.name+'» و'+st.length+' طالباً');save();toast('حُذف الفصل «'+c.name+'»');render()}
+function undo(){if(!trash)return;S.classes.push(trash.c);S.students.push(...trash.st);Object.assign(S.rec,trash.rec);S.acts.push(...trash.ac);toast('استُعيد الفصل');trash=null;save();render()}
+let bk=null;
+function NB(){const l=S.lastBk;if(l&&(new Date(F(new Date())+'T12:00:00')-new Date(l+'T12:00:00'))/864e5<=7)return'';return`<div class="card" style="border-color:var(--ex)"><div class="sub" style="color:var(--ex)">${l?'مرّ أكثر من 7 أيام على آخر نسخة احتياطية ('+l+')':'لم تُحفظ نسخة احتياطية بعد'}</div><button class="b2" onclick="tb('set')">فتح الإعدادات</button></div>`}
+async function dl(){const j=JSON.stringify(S),n='raqeeb-backup-'+F(new Date())+'.json';let d=null;try{d=window.claude&&claude.use?await claude.use('downloads'):null}catch(e){}
+if(d){try{await d.save({filename:n,data:j});S.lastBk=F(new Date());save();toast('تم حفظ النسخة الاحتياطية');render()}catch(e){toast(e&&e.code==='declined'?'لم تُحفظ النسخة':e&&e.code==='host_unavailable'?'افتح التطبيق في متصفح أو على كمبيوتر لحفظ النسخة':'تعذّر حفظ النسخة')}return}
+try{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([j],{type:'application/json'}));a.download=n;document.body.appendChild(a);a.click();a.remove();S.lastBk=F(new Date());save();toast('تم تنزيل النسخة');render()}catch(e){toast('تعذّر التنزيل')}}
+function rst(ev,fl){const f=ev.target.files[0];ev.target.value='';if(!f)return;const r=new FileReader();r.onerror=()=>toast('تعذّرت قراءة الملف');r.onload=()=>{try{const o=JSON.parse(r.result);if(!Array.isArray(o.classes)||!Array.isArray(o.students))throw 0;
+const cm={};let nc=0,ns=0,nr=0,cf=0;o.classes.forEach(c=>{const l=S.classes.find(x=>x.name===c.name);cm[c.id]=l?l.id:null;if(!l)nc++});
+o.students.forEach(s=>{const lc=cm[s.c],ls=lc&&S.students.find(x=>x.c===lc&&norm(x.n)===norm(s.n));if(!ls)ns++;const rr=(o.rec||{})[s.id]||{},lr=ls?(S.rec[ls.id]||{}):{};for(const d in rr){if(lr[d]===undefined)nr++;else if(lr[d]!==rr[d])cf++}});
+bk={o,nc,ns,nr,cf,mode:'keep',full:!!fl};render()}catch(e){toast('الملف ليس نسخة احتياطية صالحة')}};r.readAsText(f)}
+function bprev(){if(!bk)return'';if(bk.full){const o=bk.o,nr=Object.values(o.rec||{}).reduce((a,r)=>a+Object.keys(r).length,0);return`<div class="card" style="border-color:var(--ab)"><h3>معاينة الاسترداد الكامل</h3><div class="sub">النسخة تحتوي ${o.classes.length} فصلاً و${o.students.length} طالباً و${nr} سجلاً. سيُستبدل بها كل ما في التطبيق الآن (${S.classes.length} فصلاً و${S.students.length} طالباً)، ولا يمكن التراجع.</div><div class="row" style="margin-top:8px"><button class="b" style="background:var(--ab)" onclick="fr()">${pend==='f'?'اضغط مرة أخرى لتأكيد الاستبدال الكامل':'استبدال كل البيانات بالنسخة'}</button><button class="b2" onclick="bk=null;pend='';render()">إلغاء</button></div></div>`}return`<div class="card" style="border-color:var(--pri)"><h3>معاينة الدمج</h3><div class="sub">${bk.nc} فصلاً جديداً، ${bk.ns} طالباً جديداً، ${bk.nr} سجلاً جديداً، ${bk.cf} تعارضاً (يوم مسجّل بحالة مختلفة)</div><div class="row" style="margin:8px 0"><label>عند التعارض:</label><select onchange="bk.mode=this.value"><option value="keep">إبقاء الموجود</option><option value="file">استبدال بما في النسخة</option></select></div><div class="row"><button class="b" onclick="mrg()">دمج النسخة</button><button class="b2" onclick="bk=null;render()">إلغاء</button></div></div>`}
+function mrg(){const o=bk.o,cm={},sm={};o.classes.forEach(c=>{let l=S.classes.find(x=>x.name===c.name);if(!l){l={id:'c'+Date.now()+Math.random().toString(36).slice(2,6),name:c.name};if(c.k!==undefined)l.k=c.k;S.classes.push(l)}cm[c.id]=l.id;const ok=(o.ok||{})[c.id];if(ok){S.ok[l.id]=S.ok[l.id]||{};Object.assign(S.ok[l.id],ok)}});
+o.students.forEach((s,i)=>{const lc=cm[s.c];if(!lc)return;let l=S.students.find(x=>x.c===lc&&norm(x.n)===norm(s.n));if(!l){l={id:'s'+Date.now()+'_'+i,c:lc,n:s.n};S.students.push(l)}sm[s.id]=l.id;const rr=(o.rec||{})[s.id]||{},lr=S.rec[l.id]=S.rec[l.id]||{};for(const d in rr)if(lr[d]===undefined||bk.mode==='file')lr[d]=rr[d]});
+(o.acts||[]).forEach(a=>{const sid=sm[a.s];if(sid&&!S.acts.some(x=>x.s===sid&&x.d===a.d&&x.t===a.t))S.acts.push({s:sid,d:a.d,t:a.t})});
+LG('دمج نسخة احتياطية',bk.ns+' طالباً و'+bk.nr+' سجلاً جديداً');bk=null;save();toast('تم دمج النسخة');render()}
+function fr(){if(pend!=='f'){pend='f';render();return}const o=bk.o;S=Object.assign(copy(DEF),o);S.set=Object.assign(copy(DEF).set,o.set||{});S.rec=o.rec||{};S.ok=o.ok||{};S.acts=o.acts||[];S.log=o.log||[];LG('استرداد كامل','استُبدلت كل البيانات بنسخة احتياطية');bk=null;pend='';save();toast('تم الاسترداد الكامل');render()}
+let rp={t:'class',pr:'term',a:F(new Date()),c:'',s:''};
+const DNN=['الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'];
+const RCSS='body{font-family:Cairo,Tahoma,sans-serif;margin:24px;color:#111}.rh{text-align:center;margin-bottom:10px}h2{text-align:center;font-size:18px}h3{font-size:15px;margin:12px 0 4px}.rs{margin:6px 0}.rt{width:100%;border-collapse:collapse;margin:8px 0}.rt th,.rt td{border:1px solid #444;padding:4px 6px;text-align:center}.rt th{background:#e8efee}.sg{display:flex;justify-content:space-around;margin-top:48px}.sg div{border-top:1px solid #000;padding-top:4px;min-width:140px;text-align:center}';
+function rr(){const d=new Date(rp.a+'T12:00:00');if(rp.pr==='month')return[F(new Date(d.getFullYear(),d.getMonth(),1)),F(new Date(d.getFullYear(),d.getMonth()+1,0))];if(rp.pr==='week'){const a=new Date(d);a.setDate(d.getDate()-d.getDay());const b=new Date(a);b.setDate(a.getDate()+6);return[F(a),F(b)]}return[S.set.t0,S.set.t1]}
+function rn(k){const d=new Date(rp.a+'T12:00:00');if(rp.pr==='month')d.setMonth(d.getMonth()+k);else d.setDate(d.getDate()+7*k);rp.a=F(d);render()}
+function rbody(){const[a,b]=rr(),L=rp.pr,ds=sdays(a,b),cl=S.classes.find(x=>x.id===rp.c);if(!cl)return'';
+const PN={week:'أسبوع',month:'شهر',term:'الترم'}[L],H=`<div class="rh"><b>${esc(S.set.school||'')}</b><div>${esc(S.set.admin||'')}</div></div>`,
+per=`<div class="rs">الفترة: من ${a} إلى ${b} (${PN})</div><div class="rs">الفصل: ${esc(cl.name)} | تاريخ الطباعة: ${F(new Date())}</div>`,
+sg='<div class="sg"><div>الأخصائي الاجتماعي</div><div>مدير المدرسة</div><div>استلام ولي الأمر</div></div>',stu=S.students.filter(s=>s.c===cl.id);
+if(rp.t==='student'){const s=stu.find(x=>x.id===rp.s);if(!s)return'';const r=S.rec[s.id]||{},rows=ds.filter(d=>r[d]==='غ'||r[d]==='غ م').map((d,i)=>`<tr><td>${i+1}</td><td>${d}</td><td>${DNN[new Date(d+'T12:00:00').getDay()]}</td><td>${r[d]==='غ'?'غياب بدون عذر':'غياب بعذر مقبول'}</td></tr>`).join(''),g=ds.filter(d=>r[d]==='غ').length,x=ds.filter(d=>r[d]==='غ م').length,c=calc(s);
+return H+`<h2>تقرير غياب الطالب</h2><div class="rs"><b>${esc(s.n)}</b></div>`+per+`<table class="rt"><tr><th>م</th><th>التاريخ</th><th>اليوم</th><th>الحالة</th></tr>${rows||'<tr><td colspan="4">لا يوجد غياب في هذه الفترة</td></tr>'}</table><div class="rs">بدون عذر: ${g} | بعذر: ${x} | الأيام الدراسية في الفترة: ${ds.length}</div><div class="rs">على مستوى الترم كاملاً: متصل ${c.b}، منفصل ${c.sep}، إجمالي ${c.n}${c.l?' | '+LV[c.l]+': '+AC[c.l]:''}</div>`+ANH(s)+sg}
+const cnt=stu.map(s=>{const r=S.rec[s.id]||{};return{s,g:ds.filter(d=>r[d]==='غ').length,x:ds.filter(d=>r[d]==='غ م').length}}),ab=cnt.filter(o=>o.g||o.x).sort((p,q)=>q.g-p.g||q.x-p.x),tg=cnt.reduce((t,o)=>t+o.g,0),tx=cnt.reduce((t,o)=>t+o.x,0),
+gd=ds.map(d=>({k:L==='term'?d.slice(0,7):d,g:stu.filter(s=>(S.rec[s.id]||{})[d]==='غ').length,x:stu.filter(s=>(S.rec[s.id]||{})[d]==='غ م').length})),gm={};gd.forEach(o=>{const m=gm[o.k]=gm[o.k]||{g:0,x:0};m.g+=o.g;m.x+=o.x});
+return H+`<h2>تقرير الغياب المجمّع للفصل (${PN})</h2>`+per+`<table class="rt"><tr><th>م</th><th>الطالب</th><th>بدون عذر</th><th>بعذر</th></tr>${ab.map((o,i)=>`<tr><td>${i+1}</td><td style="text-align:start">${esc(o.s.n)}</td><td>${o.g}</td><td>${o.x}</td></tr>`).join('')||'<tr><td colspan="4">لا يوجد غياب</td></tr>'}<tr><th colspan="2">المجموع</th><th>${tg}</th><th>${tx}</th></tr></table><div class="rs">عدد الطلاب: ${stu.length} | بلا غياب: ${stu.length-ab.length}</div><table class="rt"><tr><th>${L==='term'?'الشهر':'اليوم'}</th><th>بدون عذر</th><th>بعذر</th></tr>${Object.keys(gm).map(k=>`<tr><td>${L==='term'?k:DNN[new Date(k+'T12:00:00').getDay()]+' '+k}</td><td>${gm[k].g}</td><td>${gm[k].x}</td></tr>`).join('')}</table>`+sg}
+function vRep(){if(!S.classes.length)return'<div class="card">لا توجد فصول.</div>';if(!S.classes.find(c=>c.id===rp.c))rp.c=S.classes[0].id;const stu=S.students.filter(s=>s.c===rp.c);if(rp.t==='student'&&!stu.find(s=>s.id===rp.s))rp.s=stu[0]?stu[0].id:'';const[a,b]=rr();
+return`<div class="card noprint"><div class="row"><select onchange="rp.t=this.value;render()"><option value="class"${rp.t==='class'?' selected':''}>تقرير الفصل</option><option value="student"${rp.t==='student'?' selected':''}>تقرير طالب</option></select><select style="border:2px solid ${cc(rp.c)};font-weight:700" onchange="rp.c=this.value;render()">${S.classes.map(c=>`<option value="${c.id}"${c.id===rp.c?' selected':''}>${esc(c.name)}</option>`).join('')}</select>${rp.t==='student'?`<select onchange="rp.s=this.value;render()">${stu.map(s=>`<option value="${s.id}"${s.id===rp.s?' selected':''}>${esc(s.n)}</option>`).join('')}</select>`:''}</div>
+<div class="row" style="margin-top:8px"><select onchange="rp.pr=this.value;render()"><option value="week"${rp.pr==='week'?' selected':''}>أسبوع</option><option value="month"${rp.pr==='month'?' selected':''}>شهر</option><option value="term"${rp.pr==='term'?' selected':''}>الترم كاملاً</option></select>${rp.pr==='term'?'':`<button class="b2" onclick="rn(-1)">السابق</button><button class="b2" onclick="rn(1)">التالي</button>`}<span class="sub">${a} إلى ${b}</span></div>
+<div class="row" style="margin-top:8px"><button class="b" onclick="rdl()">تنزيل تقرير للطباعة</button><button class="b2" onclick="rx()">تصدير Excel</button></div><div class="sub" style="margin-top:6px">يُنزّل ملف يُفتح في المتصفح وتظهر منه نافذة الطباعة تلقائياً، ومنها تطبع أو تحفظ PDF. ويمكن أيضاً تصدير الصفحة إلى PDF من claude.ai.</div></div><div class="card rep">${rbody()}</div>${rp.t==='student'?tn():''}`}
+async function rdl(){const b=rbody();if(!b)return toast('اختر طالباً أو فصلاً');const j='<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><title>تقرير الغياب</title><style>'+RCSS+'</style></head><body>'+b+'<script>window.onload=function(){setTimeout(function(){window.print()},400)}<\/script></body></html>',n='raqeeb-report-'+F(new Date())+'.html';let d=null;try{d=window.claude&&claude.use?await claude.use('downloads'):null}catch(e){}
+if(d){try{await d.save({filename:n,data:j});toast('تم حفظ التقرير. افتحه للطباعة')}catch(e){toast(e&&e.code==='declined'?'لم يُحفظ التقرير':'تعذّر حفظ التقرير')}return}
+try{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([j],{type:'text/html'}));a.download=n;document.body.appendChild(a);a.click();a.remove();toast('تم تنزيل التقرير')}catch(e){toast('تعذّر التنزيل')}}
+function an(s){const c=calc(s),t=F(new Date()),D=sdays(S.set.t0,S.set.t1<t?S.set.t1:t).length,p=D?(c.n/D*100).toFixed(1):'0',T=S.set.T,r=Math.min(T[0]-c.b,T[1]-c.n),l=c.l,NM=['','أولاً','ثانياً','ثالثاً'],NA=['','الأول','الثاني','الثالث'],ex=c.x?` وله ${c.x} يوماً بعذر مقبول لا يُحتسب.`:'';
+const head=`غاب ${dy(c.n)} بدون عذر من ${D} من الأيام الدراسية (${p}%)، وأطول غياب متصل له ${dy(c.b)}، على مستوى الترم كاملاً.`;
+if(!c.n)return{st:'سجلّ الطالب خالٍ من الغياب بدون عذر في الترم.'+ex,ad:'أحسنت! حضورك المنتظم أساس تفوقك، فاستمرّ.',pa:'نشكر متابعتكم، ونتمنى دوام هذا الانتظام.'};
+if(!l&&r>2)return{st:head+` لم يبلغ حدّ الإنذار الأول، ويفصله عنه ${dy(r)}.`+ex,ad:'ما زالت الفرصة أمامك طيّبة، وكل يوم حضور يضيف لك معرفة جديدة.',pa:'نأمل متابعة حضور ابنكم أو ابنتكم، فالانتظام سبب رئيسي للنجاح.'};
+if(!l)return{st:head+` اقترب من حدّ الإنذار الأول، ويفصله عنه ${dy(r)} فقط.`+ex,ad:'أنت قريب من الحدّ، وبقليل من العزيمة تتجاوزه. نثق بقدرتك على الالتزام.',pa:'نرجو الحرص على الحضور في الأيام القادمة لتجنب الإنذار.'};
+const AD=['','لكل غياب ظرف، ونثق أنك قادر على العودة للانتظام. وإن واجهتك صعوبة فتحدث مع الأخصائي، فنحن بجانبك.','حضورك مهم لتحصيلك ولزملائك. لنتعاون لنعرف ما يعيقك ونتجاوزه.','نحن حريصون عليك ونريدك بيننا. تحدّث مع الأخصائي الاجتماعي ولا تنتظر، فنجد معاً الحل.'],PA=['','نرجو التواصل معنا لمعرفة السبب، وتقديم أي عذر مقبول خلال أسبوع من الإخطار.','نرجو التكرم بالحضور للمدرسة لنتعاون في معالجة الغياب، فنجاح ابنكم شراكة بيننا.','نرجو سرعة التواصل مع الإدارة، ولكم تقديم ما لديكم من أعذار خلال المهلة.'];
+return{st:head+` تجاوز حدّ الإنذار ${NA[l]} (${c.why}) ويستحق إنذاراً ${NM[l]}. الإجراء المقترح: ${AC[l]}.`+ex,ad:AD[l],pa:PA[l]}}
+function dy(n){return n===1?'يوم واحد':n===2?'يومان':n>=3&&n<=10?n+' أيام':n+' يوماً'}
+function ANH(s){const a=an(s);return`<h3>تحليل الحالة</h3><div class="rs">${esc(a.st)}</div><h3>كلمة للطالب</h3><div class="rs">${esc(a.ad)}</div><h3>كلمة لولي الأمر</h3><div class="rs">${esc(a.pa)}</div>`}
+function tn(){const s=S.students.find(x=>x.id===rp.s&&x.c===rp.c);if(!s)return'';const c=calc(s),r=S.rec[s.id]||{},t=F(new Date()),ds=sdays(S.set.t0,S.set.t1<t?S.set.t1:t),ab=ds.filter(d=>r[d]==='غ'),L=[];
+if(ab.length>=3){const w=[0,0,0,0,0,0,0];ab.forEach(d=>w[new Date(d+'T12:00:00').getDay()]++);const m=Math.max(...w),i=w.indexOf(m);if(m>=3&&m/ab.length>=0.4)L.push('يتركّز غيابه في يوم '+DNN[i]+' ('+m+' من أصل '+ab.length+' غياباً).')}
+let best=0,cur=0,bs='',s0='';ds.forEach(d=>{const v=r[d];if(v===undefined&&!(AP[s.c]&&AP[s.c][d]))return;if(v==='غ'){if(!cur)s0=d;cur++;if(cur>best){best=cur;bs=s0}}else if(!(v==='غ م'&&!S.set.brk))cur=0});
+if(best>=3)L.push('غياب متصل لمدة '+dy(best)+'، بدأ في '+bs+'.');
+if(c.u)L.push('يوجد '+c.u+' يوماً غير معتمد الرصد، وتتخطاها الحسبة.');
+return`<div class="card noprint" style="border-color:var(--ex)"><h3>ملاحظة للمعلم (لا تدخل في الطباعة)</h3>${L.length?L.map(x=>'<div>• '+esc(x)+'</div>').join(''):'<div class="sub">لا يظهر نمط واضح في غياب الطالب.</div>'}</div>`}
+function HP(){if(tab!=='reg'&&tab!=='rep')return'';const cur=tab==='reg'?cls:rp.c;return S.classes.map(c=>`<button class="pl${c.id===cur?' on':''}"${c.id===cur?` style="background:${cc(c.id)};border-color:${cc(c.id)}"`:''} onclick="pc('${c.id}')"><span style="color:${c.id===cur?'#fff':cc(c.id)}">●</span> ${esc(c.name)}</button>`).join('')}
+function pc(id){if(tab==='reg')cls=id;else rp.c=id;render()}
+async function sv2(n,buf){let d=null;try{d=window.claude&&claude.use?await claude.use('downloads'):null}catch(e){}
+if(d){try{await d.save({filename:n,data:buf});toast('تم حفظ الملف')}catch(e){toast(e&&e.code==='declined'?'لم يُحفظ الملف':e&&e.code==='host_unavailable'?'افتح التطبيق في متصفح أو على كمبيوتر للحفظ':'تعذّر حفظ الملف')}return}
+try{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([buf],{type:'application/octet-stream'}));a.download=n;document.body.appendChild(a);a.click();a.remove();toast('تم تنزيل الملف')}catch(e){toast('تعذّر التنزيل')}}
+const wbo=wb=>XLSX.write(wb,{bookType:'xlsx',type:'array'});
+function xex(){if(typeof XLSX==='undefined')return toast('تعذّر تحميل مكتبة Excel');if(!S.classes.length)return toast('لا توجد فصول');
+const wb=XLSX.utils.book_new(),days=sdays(S.set.t0,S.set.t1),sm=[['الفصل','عدد الطلاب','غياب بدون عذر','غياب بعذر']];
+S.classes.forEach(c=>{const L=S.students.filter(s=>s.c===c.id),ap=AP[c.id]||{},apd=days.filter(d=>ap[d]).length||1;
+const r3=['م','الاسم'],r4=['',''],r5=['',''];let pw='',wn=0;
+days.forEach(d=>{const x=new Date(d+'T12:00:00');x.setDate(x.getDate()-x.getDay());const k=F(x);r3.push(k!==pw?'الأسبوع '+(++wn):'');pw=k;r4.push(DNN[new Date(d+'T12:00:00').getDay()]);r5.push(new Date(+d.slice(0,4),+d.slice(5,7)-1,+d.slice(8)))});
+r3.push('عدد أيام الغياب','نسبة الغياب','تواريخ الغياب');r4.push('','','');r5.push('','','');
+const A=[['سجل رصد غياب فصل '+c.name+' — '+(S.set.school||'')+' — '+(S.set.admin||'')],['اكتب «غ» في خانة اليوم الذي غاب فيه الطالب. الخانة الفارغة = حضور، والشرطة = لم يُرصد، «غ م» = بعذر.'],r3,r4,r5];
+const dc=days.map(()=>0);let tg=0,tx=0;
+L.forEach((s,i)=>{const r=S.rec[s.id]||{};let g=0;const gd=[],cells=days.map((d,j)=>{const v=r[d];if(v==='غ'){g++;dc[j]++;gd.push(+d.slice(8)+'/'+ +d.slice(5,7));return'غ'}if(v==='غ م'){tx++;return'غ م'}return(v==='ح'||ap[d])?'':'-'});tg+=g;A.push([i+1,s.n,...cells,g,g/apd,gd.join('، ')])});
+A.push(['','المجموع',...dc,tg,'','']);
+const ws=XLSX.utils.aoa_to_sheet(A,{cellDates:true});days.forEach((d,j)=>{const a=XLSX.utils.encode_cell({r:4,c:2+j});if(ws[a])ws[a].z='d/m'});L.forEach((s,i)=>{const a=XLSX.utils.encode_cell({r:5+i,c:2+days.length+1});if(ws[a])ws[a].z='0.0%'});
+ws['!cols']=[{wch:5},{wch:34}];ws['!views']=[{rightToLeft:true}];XLSX.utils.book_append_sheet(wb,ws,('سجل '+c.name).replace(/[\\\/?*\[\]:]/g,'-').slice(0,31));sm.push([c.name,L.length,tg,tx])});
+XLSX.utils.book_append_sheet(wb,XLSX.utils.aoa_to_sheet(sm),'ملخص');sv2('raqeeb-register-'+F(new Date())+'.xlsx',wbo(wb))}
+function rx(){if(typeof XLSX==='undefined')return toast('تعذّر تحميل مكتبة Excel');const[a,b]=rr(),ds=sdays(a,b),cl=S.classes.find(x=>x.id===rp.c);if(!cl)return;const stu=S.students.filter(s=>s.c===cl.id),A=[[S.set.school||'',S.set.admin||''],['الفصل',cl.name,'الفترة',a+' إلى '+b],[]];
+if(rp.t==='student'){const s=stu.find(x=>x.id===rp.s);if(!s)return toast('اختر طالباً');const r=S.rec[s.id]||{};A.push(['تقرير غياب الطالب',s.n],['م','التاريخ','اليوم','الحالة']);let k=0;ds.forEach(d=>{if(r[d]==='غ'||r[d]==='غ م')A.push([++k,d,DNN[new Date(d+'T12:00:00').getDay()],r[d]==='غ'?'غياب بدون عذر':'غياب بعذر مقبول'])});const c=calc(s);A.push([],['بدون عذر',ds.filter(d=>r[d]==='غ').length,'بعذر',ds.filter(d=>r[d]==='غ م').length],['على مستوى الترم','متصل '+c.b,'منفصل '+c.sep,'إجمالي '+c.n,c.l?LV[c.l]:'لا إنذار'])}
+else{A.push(['تقرير الغياب المجمّع للفصل'],['م','الطالب','بدون عذر','بعذر']);let tg=0,tx=0,k=0;stu.map(s=>{const r=S.rec[s.id]||{};return{s,g:ds.filter(d=>r[d]==='غ').length,x:ds.filter(d=>r[d]==='غ م').length}}).filter(o=>o.g||o.x).sort((p,q)=>q.g-p.g||q.x-p.x).forEach(o=>{tg+=o.g;tx+=o.x;A.push([++k,o.s.n,o.g,o.x])});A.push(['','المجموع',tg,tx])}
+const ws=XLSX.utils.aoa_to_sheet(A);ws['!cols']=[{wch:12},{wch:34},{wch:16},{wch:16}];ws['!views']=[{rightToLeft:true}];const wb=XLSX.utils.book_new();XLSX.utils.book_append_sheet(wb,ws,'تقرير');sv2('raqeeb-report-'+F(new Date())+'.xlsx',wbo(wb))}
+function nm(id){const s=S.students.find(x=>x.id===id);return s?s.n:''}
+function LG(k,txt,ch,ok){S.log=S.log||[];const e={t:new Date().toISOString(),k,txt};if(ch)e.ch=ch;if(ok)e.ok=ok;S.log.push(e);if(S.log.length>200)S.log.shift()}
+function UB(){const l=S.log||[];return l.length&&l[l.length-1].ch?'<button class="b2" onclick="ud()">تراجع عن آخر تعديل</button>':''}
+function ud(){const l=S.log||[],e=l[l.length-1];if(!e)return;if(!e.ch)return toast('هذه العملية لا يمكن التراجع عنها من هنا');e.ch.forEach(([id,d,o])=>{const r=S.rec[id]=S.rec[id]||{};if(o==null)delete r[d];else r[d]=o});if(e.ok){const m=S.ok[e.ok[0]]=S.ok[e.ok[0]]||{};if(e.ok[2])m[e.ok[1]]=true;else delete m[e.ok[1]]}l.pop();save();toast('تم التراجع');render()}
+function vLog(){const a=S.log||[],l=a.slice(-30).reverse();return`<div class="card"><h3>سجل التعديلات</h3>${UB()}${l.length?l.map(e=>`<div class="st"><div class="nm" style="font-weight:400">${esc(e.k)}<div class="sub">${esc(e.txt||'')}</div></div><span class="sub">${new Date(e.t).toLocaleString('ar-EG',{dateStyle:'short',timeStyle:'short'})}</span></div>`).join(''):'<div class="sub">لا توجد تعديلات مسجّلة بعد.</div>'}<div class="sub" style="margin-top:6px">يحتفظ السجل بآخر 200 عملية، والتراجع يعمل على الأحدث فقط. الاستيراد وحذف الفصل يُسجّلان لكن لا يُتراجع عنهما من هنا.</div></div>`}
+const TC={dash:'#3b6fd8',reg:'#2f9e6c',act:'#d9792f',rep:'#7b5fd0',set:'#64748b'};
+function hc(){let c=TC[tab];if(tab==='reg'&&cls)c=cc(cls);if(tab==='rep'&&rp.c)c=cc(rp.c);$('header').style.borderBottomColor=c;$('#pt').style.color='color-mix(in srgb,'+c+' 70%,var(--ink))'}
+let dt='',dq=null;
+function lev(a,b){const m=[];for(let i=0;i<=a.length;i++){m[i]=[i];for(let j=1;j<=b.length;j++)m[i][j]=i?0:j}for(let i=1;i<=a.length;i++)for(let j=1;j<=b.length;j++)m[i][j]=Math.min(m[i-1][j]+1,m[i][j-1]+1,m[i-1][j-1]+(a[i-1]===b[j-1]?0:1));return m[a.length][b.length]}
+const eqw=(a,b)=>a===b||(a.length>=5&&b.length>=5&&lev(a,b)<=1);
+function DQ(){return`<div class="card"><h3>إملاء الغياب</h3><div class="sub">اضغط ميكروفون لوحة مفاتيح الهاتف وقل مثلاً: «غائب أحمد محمود وإياد خالد، بعذر عمر محمد شاكر» أو «الكل حاضر ما عدا سيف هيثم».</div><textarea oninput="dt=this.value" placeholder="اكتب أو أملِ هنا" style="min-height:64px;margin-top:6px">${esc(dt)}</textarea><div class="row"><button class="b" onclick="dp()">تحليل النص</button>${dt?`<button class="b2" onclick="dt='';dq=null;render()">مسح</button>`:''}</div>${dq?dqv():''}</div>`}
+function dp(){const L=S.students.filter(s=>s.c===cls);if(!L.length)return toast('لا يوجد طلاب في الفصل');
+const W=norm(dt.replace(/[،,.;:!؟?\n]+/g,' ')).split(' ').filter(Boolean),N=a=>a.map(norm),AB=N(['غايب','غائب','غياب','غائبين','غايبين','غابوا','غاب','غائبة','غايبة','غايبات']),EX=N(['بعذر','عذر','معذور','معذورين','معذورة']),PR=N(['حاضر','حاضرين','حضور','حاضرة']),EC=N(['عدا','إلا','باستثناء','استثناء']),SK=N(['ما','و','الكل','الجميع','كلهم','يوم','اليوم','الطالب','الطلاب','الطالبة']),
+bp=W.some(w=>['الكل','الجميع','كلهم'].includes(w))&&W.some(w=>PR.includes(w)),T=L.map(s=>({s,t:norm(s.n).split(' ')}));
+const mt=i=>{for(let n=Math.min(4,W.length-i);n>=1;n--){const q=W.slice(i,i+n),c=T.filter(o=>q.every((w,k)=>eqw(o.t[k]||'',w)||(k===0&&w[0]==='و'&&w.length>3&&eqw(o.t[0],w.slice(1)))));if(c.length)return{n,c}}return null};
+let mode='غ';const items=[],left=[];for(let i=0;i<W.length;){const w=W[i];if(AB.includes(w)){mode='غ';i++;continue}if(EX.includes(w)){mode='غ م';i++;continue}if(PR.includes(w)){mode='ح';i++;continue}if(EC.includes(w)){mode='غ';i++;continue}if(SK.includes(w)){i++;continue}
+const m=mt(i);if(m){items.push({txt:W.slice(i,i+m.n).join(' '),mode,c:m.c.map(o=>o.s),sel:m.c.length===1?m.c[0].s.id:''});i+=m.n}else{left.push(w);i++}}
+if(!items.length&&!bp){dq=null;render();return toast('لم أجد أسماء في النص')}dq={items,bp,left};render()}
+function dqv(){const o=dq;return`<div style="margin-top:10px;border-top:1px solid var(--line);padding-top:8px"><b>فهمتُ من النص (${day}):</b>${o.bp?`<label class="sub" style="display:block;margin:6px 0"><input type="checkbox" ${o.bpc!==false?'checked':''} onchange="dq.bpc=this.checked"> تسجيل «حاضر» لكل طلاب الفصل الذين لم يُذكروا</label>`:''}${o.items.map((it,i)=>`<div class="st"><div class="nm" style="font-weight:400"><span class="sub">${esc(it.txt)}</span>${it.c.length===1?`<div>${esc(it.c[0].n)}</div>`:`<select onchange="dq.items[${i}].sel=this.value;render()"><option value="">اختر الطالب (${it.c.length})</option>${it.c.slice(0,12).map(s=>`<option value="${s.id}"${it.sel===s.id?' selected':''}>${esc(s.n)}</option>`).join('')}</select>`}</div><div class="row"><select onchange="dq.items[${i}].mode=this.value"><option value="غ"${it.mode==='غ'?' selected':''}>غياب</option><option value="غ م"${it.mode==='غ م'?' selected':''}>بعذر</option><option value="ح"${it.mode==='ح'?' selected':''}>حاضر</option></select><button class="b2" onclick="dq.items.splice(${i},1);render()">حذف</button></div></div>`).join('')}${o.left.length?`<div class="sub">كلمات لم تُطابق: ${esc(o.left.slice(0,12).join('، '))}</div>`:''}<div class="row" style="margin-top:8px"><button class="b" onclick="da()">اعتماد</button><button class="b2" onclick="dq=null;render()">إلغاء</button></div></div>`}
+function da(){const L=S.students.filter(s=>s.c===cls),ch=[],k=!!(AP[cls]&&AP[cls][day]),chosen={};dq.items.forEach(it=>{if(it.sel)chosen[it.sel]=it.mode});
+const u=dq.items.filter(it=>!it.sel).length;if(u&&!dq.skip){dq.skip=true;toast('يوجد '+u+' اسماً بلا اختيار. اضغط اعتماد مرة أخرى لتجاهلها.');render();return}
+L.forEach(s=>{const r=S.rec[s.id]=S.rec[s.id]||{},o=r[day];let v=chosen[s.id];if(!v&&dq.bp&&dq.bpc!==false&&o===undefined)v='ح';if(v&&o!==v){r[day]=v;ch.push([s.id,day,o,v])}});
+mk();LG('إملاء الغياب',Object.keys(chosen).length+' طالباً، '+day,ch,[cls,day,k]);dq=null;dt='';save();toast('تم تسجيل '+ch.length+' تعديلاً');render()}
+function rs(){try{const o=JSON.parse($('#bk').value);if(!o.students||!o.classes)throw 0;S=Object.assign(copy(DEF),o);save();toast('تمت الاستعادة');render()}catch(e){toast('النص غير صالح للاستعادة')}}
+function rz(){if(pend!=='z'){pend='z';render();return}S=copy(DEF);pend='';save();toast('مُسحت البيانات');render()}
+render();
+</script>
+</body>
+</html>
